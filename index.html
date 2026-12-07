@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indonesian Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wadah topbar-isi">
+    <a class="logo" href="#beranda"><span class="logo-tanda"></span>Indonesian Tourism</a>
+    <button class="tombol-menu" onclick="toggleMenu()" aria-label="Buka atau tutup menu">Menu</button>
+    <nav id="menu" aria-label="Menu utama">
+      <ul>
+        <li><a href="#beranda" id="nav-beranda">Beranda</a></li>
+        <li><a href="#budaya" id="nav-budaya">Kebudayaan</a></li>
+        <li><a href="#wisata" id="nav-wisata">Wisata</a></li>
+        <li><a href="#hotel" id="nav-hotel">Hotel</a></li>
+        <li><a href="#transaksi" id="nav-transaksi">Pesan Perjalanan</a></li>
+        <li><a href="#tentang" id="nav-tentang">Tentang</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="halaman" id="halaman-beranda">
+
+<section class="hero">
+  <div class="wadah">
+    <p id="sapaan"></p>
+    <h1>Indonesian Tourism</h1>
+    <p>Dari tarian Kecak di Bali sampai karang Raja Ampat. Pelajari budayanya, pilih tempatnya, lalu pesan perjalanan Anda di satu website.</p>
+    <div class="grup-tombol">
+      <a class="tombol" href="#transaksi">Pesan perjalanan</a>
+      <a class="tombol tombol-garis" href="#budaya">Kenali budayanya</a>
+    </div>
+  </div>
+</section>
+
+<div class="info-berjalan">
+  <div class="wadah">
+    <marquee behavior="scroll" direction="left" scrollamount="5">Gunakan kode promo INDO10 untuk diskon 10%, BUDAYA5 untuk diskon 5%, atau MERDEKA17 untuk diskon 17% pada halaman Pesan Perjalanan.</marquee>
+  </div>
+</div>
+
+<section class="seksi">
+  <div class="wadah">
+    <div class="judul-seksi"><h2>Indonesia dalam angka</h2></div>
+    <div class="statistik" id="statistik"></div>
+  </div>
+</section>
+
+<section class="seksi seksi-putih">
+  <div class="wadah">
+    <div class="judul-seksi">
+      <h2>Mulai dari mana?</h2>
+      <p>Tiga hal yang perlu Anda ketahui sebelum berkunjung.</p>
+    </div>
+    <div class="grid grid-3">
+      <a class="kartu-menu" href="#budaya"><h3>Kebudayaan</h3><p>Tarian, upacara, dan tradisi dari berbagai suku yang bisa Anda saksikan langsung.</p></a>
+      <a class="kartu-menu" href="#wisata"><h3>Tempat wisata</h3><p>Candi, gunung, danau, dan laut lengkap dengan peta dan waktu terbaik berkunjung.</p></a>
+      <a class="kartu-menu" href="#hotel"><h3>Hotel</h3><p>Bandingkan fasilitas, alamat, dan harga per malam, lalu langsung pesan.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wadah">
+    <div class="judul-seksi">
+      <h2>Jam di Indonesia</h2>
+      <p>Indonesia memiliki tiga zona waktu. Cocokkan jadwal penerbangan dan acara Anda.</p>
+    </div>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Zona</th><th>Jam sekarang</th><th>Wilayah</th></tr></thead>
+        <tbody id="isiJam"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<main class="halaman" id="halaman-budaya">
+
+<section class="hero hero-kecil">
+  <div class="wadah">
+    <h1>Kebudayaan Indonesia</h1>
+    <p>Sembilan tarian, upacara, dan tradisi yang membuat tiap daerah berbeda. Pilih jenisnya atau cari berdasarkan daerah.</p>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wadah">
+    <div class="baris-filter">
+      <div class="kolom">
+        <label for="filterJenis">Jenis</label>
+        <select id="filterJenis" onchange="renderBudaya()">
+          <option value="Semua">Semua</option>
+          <option value="Tarian">Tarian</option>
+          <option value="Upacara">Upacara</option>
+          <option value="Tradisi">Tradisi</option>
+        </select>
+      </div>
+      <div class="kolom">
+        <label for="cariBudaya">Cari nama atau daerah</label>
+        <input type="text" id="cariBudaya" placeholder="Contoh: Bali" oninput="renderBudaya()">
+      </div>
+    </div>
+    <p class="catatan" id="jumlahBudaya"></p>
+    <noscript><p>Aktifkan JavaScript untuk melihat daftar budaya.</p></noscript>
+    <div class="grid" id="daftarBudaya"></div>
+  </div>
+</section>
+
+<section class="seksi seksi-putih">
+  <div class="wadah">
+    <div class="judul-seksi">
+      <h2>Ringkasan dalam tabel</h2>
+      <p>Daftar singkat untuk membandingkan asal dan waktu terbaik menyaksikan.</p>
+    </div>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Budaya</th><th>Asal</th><th>Jenis</th><th>Waktu menyaksikan</th></tr></thead>
+        <tbody id="isiTabelBudaya"></tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:2rem">Etika menyaksikan upacara adat</h3>
+    <ol>
+      <li>Minta izin sebelum memotret atau merekam.</li>
+      <li>Berpakaian sopan dan ikuti arahan pemandu atau tetua adat.</li>
+      <li>Jangan masuk ke area prosesi tanpa diundang.</li>
+      <li>Matikan suara ponsel dan jangan menggunakan flash.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<main class="halaman" id="halaman-wisata">
+
+<section class="hero hero-kecil">
+  <div class="wadah">
+    <h1>Tempat wisata terbaik</h1>
+    <p>Delapan tujuan dari candi sampai karang. Klik "Lihat di peta" untuk melihat lokasinya.</p>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wadah dua-kolom">
+    <div>
+      <iframe class="peta" id="petaWisata" title="Peta lokasi wisata" loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=95%2C-11%2C141%2C6&amp;layer=mapnik">
+        <p>Browser Anda tidak mendukung iframe.</p>
+      </iframe>
+      <p class="catatan">Peta dari OpenStreetMap. Perlu koneksi internet.</p>
+    </div>
+    <div class="panel tepi" id="infoWisata" aria-live="polite">
+      <h3>Pilih tempat wisata</h3>
+      <p>Klik tombol "Lihat di peta" pada salah satu kartu di bawah untuk melihat lokasi, waktu terbaik, dan tips berkunjung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seksi seksi-putih">
+  <div class="wadah">
+    <div class="baris-filter">
+      <div class="kolom" style="max-width:260px">
+        <label for="filterKategori">Kategori</label>
+        <select id="filterKategori" onchange="renderWisata()">
+          <option value="Semua">Semua</option>
+          <option value="Alam">Alam</option>
+          <option value="Budaya">Budaya</option>
+          <option value="Bahari">Bahari</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="daftarWisata"></div>
+  </div>
+</section>
+
+</main>
+<main class="halaman" id="halaman-hotel">
+
+<section class="hero hero-kecil">
+  <div class="wadah">
+    <h1>Hotel favorit wisatawan</h1>
+    <p>Bandingkan fasilitas, alamat, dan harga per malam. Klik "Pesan" untuk langsung membuat pesanan.</p>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wadah">
+    <div class="panel baris-filter">
+      <div class="kolom">
+        <label for="filterKota">Kota</label>
+        <select id="filterKota" onchange="renderHotel()"></select>
+      </div>
+      <div class="kolom">
+        <label for="hargaMaks">Harga maksimum per malam (Rp)</label>
+        <input type="number" id="hargaMaks" min="0" step="100000" placeholder="Kosongkan untuk semua" oninput="renderHotel()">
+      </div>
+      <div class="kolom">
+        <label for="urutHarga">Urutkan</label>
+        <select id="urutHarga" onchange="renderHotel()">
+          <option value="naik">Harga termurah</option>
+          <option value="turun">Harga termahal</option>
+        </select>
+      </div>
+    </div>
+    <p class="catatan" id="jumlahHotel"></p>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Hotel</th><th>Alamat</th><th>Fasilitas</th><th class="angka">Harga / malam</th><th>Aksi</th></tr></thead>
+        <tbody id="isiTabelHotel"></tbody>
+      </table>
+    </div>
+    <p class="catatan" style="margin-top:1rem">Harga adalah perkiraan awal dan dapat berubah menurut musim. Alamat lengkap dan harga terbaru perlu dicek di situs resmi hotel.</p>
+  </div>
+</section>
+
+</main>
+<main class="halaman" id="halaman-transaksi">
+
+<section class="hero hero-kecil">
+  <div class="wadah">
+    <h1>Pesan perjalanan</h1>
+    <p>Pilih paket, hotel, dan tanggal. Estimasi biaya akan dihitung otomatis di sisi kanan.</p>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wadah dua-kolom">
+    <form id="formPesan" onsubmit="return kirimPesanan()" novalidate>
+      <div class="pesan" id="pesan" role="alert"></div>
+
+      <fieldset>
+        <legend>Data wisatawan</legend>
+        <div class="form-grid">
+          <div class="kolom"><label for="nama">Nama lengkap</label><input type="text" id="nama" autocomplete="name"></div>
+          <div class="kolom"><label for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
+          <div class="kolom"><label for="telepon">Telepon / WhatsApp</label><input type="tel" id="telepon" placeholder="+62..." autocomplete="tel"></div>
+          <div class="kolom"><label for="negara">Negara asal</label><select id="negara"></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Perjalanan</legend>
+        <div class="form-grid">
+          <div class="kolom" style="grid-column:1/-1"><label for="paket">Paket perjalanan</label>
+            <select id="paket" onchange="updateHotel()"></select></div>
+          <div class="kolom"><label for="checkin">Check-in</label><input type="date" id="checkin" onchange="hitungEstimasi()"></div>
+          <div class="kolom"><label for="checkout">Check-out</label><input type="date" id="checkout" onchange="hitungEstimasi()"></div>
+          <div class="kolom"><label for="orang">Jumlah wisatawan</label><input type="number" id="orang" min="1" max="20" value="2" oninput="hitungEstimasi()"></div>
+          <div class="kolom"><label for="kamar">Jumlah kamar</label><input type="number" id="kamar" min="1" max="10" value="1" oninput="hitungEstimasi()"></div>
+          <div class="kolom" style="grid-column:1/-1"><label for="hotel">Hotel</label>
+            <select id="hotel" onchange="hitungEstimasi()"></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Layanan tambahan</legend>
+        <div class="pilihan">
+          <label><input type="checkbox" name="tambahan" value="antarJemput" onchange="hitungEstimasi()"> Antar-jemput bandara (Rp 450.000)</label>
+          <label><input type="checkbox" name="tambahan" value="pemandu" onchange="hitungEstimasi()"> Pemandu pribadi (Rp 600.000/hari)</label>
+          <label><input type="checkbox" name="tambahan" value="asuransi" onchange="hitungEstimasi()"> Asuransi perjalanan (Rp 75.000/orang)</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pembayaran</legend>
+        <div class="form-grid">
+          <div class="kolom"><label for="mataUang">Tampilkan total dalam</label><select id="mataUang" onchange="hitungEstimasi()"></select></div>
+          <div class="kolom"><label for="promo">Kode promo</label><input type="text" id="promo" placeholder="Contoh: INDO10" oninput="hitungEstimasi()"></div>
+        </div>
+        <p class="judul-kolom" style="margin-top:1rem">Metode pembayaran</p>
+        <div class="pilihan">
+          <label><input type="radio" name="metode" value="Transfer Bank" checked> Transfer bank</label>
+          <label><input type="radio" name="metode" value="Kartu Kredit"> Kartu kredit</label>
+          <label><input type="radio" name="metode" value="E-Wallet"> E-wallet</label>
+        </div>
+        <p class="catatan">Website ini untuk tugas kuliah. Tidak ada pembayaran sungguhan yang diproses.</p>
+      </fieldset>
+
+      <button type="submit" class="tombol tombol-merah">Kirim pesanan</button>
+    </form>
+
+    <aside class="ringkasan" aria-live="polite">
+      <h3>Estimasi biaya</h3>
+      <table><tbody id="isiRingkasan"></tbody></table>
+      <p class="catatan" style="margin-top:1rem">Kurs contoh: 1 USD = Rp 16.500, 1 EUR = Rp 18.000, 1 SGD = Rp 12.300, 1 AUD = Rp 10.800.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="seksi seksi-putih">
+  <div class="wadah">
+    <div class="judul-seksi">
+      <h2>Pesanan Anda</h2>
+      <p>Pesanan yang dikirim pada sesi ini. Data hilang saat halaman dimuat ulang.</p>
+    </div>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Kode</th><th>Pemesan</th><th>Paket &amp; hotel</th><th>Tanggal</th><th class="angka">Total</th><th>Aksi</th></tr></thead>
+        <tbody id="isiRiwayat"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<main class="halaman" id="halaman-tentang">
+
+<section class="hero hero-kecil">
+  <div class="wadah">
+    <h1>Tentang proyek ini</h1>
+    <p>Tugas studi kasus Pertemuan XXI, Pemrograman Web 1.</p>
+  </div>
+</section>
+
+<section class="seksi">
+  <div class="wadah">
+    <div class="judul-seksi"><h2>Pembuat</h2><p>Projek dikerjakan secara individu.</p></div>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Nama</th><th>NIM</th><th>Pekerjaan</th></tr></thead>
+        <tbody>
+          <tr><td>Arifin Sanjaya</td><td>241011400512</td><td>Seluruh halaman, CSS, dan JavaScript</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="seksi seksi-putih">
+  <div class="wadah">
+    <div class="judul-seksi"><h2>Materi modul yang dipakai</h2><p>Setiap pertemuan pada modul muncul di salah satu bagian website.</p></div>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Pertemuan</th><th>Materi</th><th>Penerapan di website</th></tr></thead>
+        <tbody>
+          <tr><td>I-III</td><td>Struktur HTML, format teks</td><td>Seluruh halaman: heading, paragraf, strong, entity (&amp;bull;, &amp;amp;)</td></tr>
+          <tr><td>V</td><td>Hyperlink</td><td>Menu navigasi, tombol antarhalaman, tautan &quot;Pesan&quot; membawa parameter hotel</td></tr>
+          <tr><td>VI</td><td>Bullet &amp; numbering</td><td>Menu (ul), etika upacara adat (ol), fasilitas hotel (ul)</td></tr>
+          <tr><td>VII</td><td>Tabel</td><td>Daftar hotel, ringkasan budaya, zona waktu, riwayat pesanan</td></tr>
+          <tr><td>VIII</td><td>Form</td><td>Form pemesanan: text, email, tel, date, number, select, checkbox, radio</td></tr>
+          <tr><td>X</td><td>IFRAME</td><td>Peta lokasi wisata (OpenStreetMap)</td></tr>
+          <tr><td>III</td><td>Marquee</td><td>Info promo berjalan di beranda</td></tr>
+          <tr><td>XI-XII</td><td>CSS dan class</td><td>bagian &lt;style&gt; dengan class seperti .kartu, .tombol, .label</td></tr>
+          <tr><td>XIII</td><td>DIV</td><td>Tata letak grid, kartu, panel, dan ringkasan biaya</td></tr>
+          <tr><td>XIV-XV</td><td>JavaScript &amp; dialog box</td><td>alert dan confirm saat kirim dan batalkan pesanan</td></tr>
+          <tr><td>XVI-XVII</td><td>Tipe data, operator, if/switch, looping</td><td>Hitung total, validasi, kode promo (switch), for loop render data</td></tr>
+          <tr><td>XVIII-XIX</td><td>Function, array, object</td><td>bagian DATA (array of object) dan function pada bagian &lt;script&gt;</td></tr>
+          <tr><td>XX</td><td>Hosting</td><td>Lihat langkah hosting di README.md</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wadah">
+    <p><strong>Indonesian Tourism</strong> &mdash; Tugas Studi Kasus Pemrograman Web 1 (Pertemuan XXI) &mdash; Arifin Sanjaya, 241011400512.</p>
+    <p>Harga, alamat, dan jadwal pada website ini adalah data contoh untuk keperluan tugas.</p>
+  </div>
+</footer>
+
+<script>
+/* ===================== DATA (array & object) ===================== */
+/* =========================================================
+   INDONESIAN TOURISM - data.js
+   Materi modul: Pertemuan XVIII-XIX (Array dan Object)
+   Catatan: harga & alamat hotel/paket bersifat CONTOH.
+   Perbarui sebelum website dipublikasikan.
+   ========================================================= */
+
+// ---------- Statistik beranda ----------
+var statistik = [
+  { angka: "17.000+", label: "pulau di seluruh nusantara" },
+  { angka: "38",      label: "provinsi" },
+  { angka: "1.300+",  label: "suku bangsa" },
+  { angka: "700+",    label: "bahasa daerah" }
+];
+
+// ---------- Zona waktu ----------
+var zonaWaktu = [
+  { nama: "WIB",  offset: 7, wilayah: "Sumatra, Jawa, Kalimantan Barat & Tengah" },
+  { nama: "WITA", offset: 8, wilayah: "Bali, Nusa Tenggara, Sulawesi, Kalimantan lainnya" },
+  { nama: "WIT",  offset: 9, wilayah: "Maluku dan Papua" }
+];
+
+// ---------- Kebudayaan ----------
+// CARA TAMBAH FOTO: isi gambar: "" dengan nama file atau link.
+// Contoh: gambar: "img/kecak.jpg"   atau   gambar: "https://situs.com/foto.jpg"
+// Kosongkan ("") jika tidak ingin memakai foto.
+var budaya = [
+  { id: 1, gambar: "img/tari kecak.jfif", nama: "Tari Kecak", jenis: "Tarian", asal: "Bali", warna: "#c62f3f",
+    waktu: "Pertunjukan harian, ramai saat matahari terbenam",
+    ringkas: "Puluhan penari duduk melingkar dan menyerukan 'cak' bersahutan tanpa alat musik.",
+    detail: "Tari Kecak menceritakan episode Ramayana. Bentuknya yang dikenal sekarang berkembang pada 1930-an di Bali. Lokasi pertunjukan yang populer adalah Pura Uluwatu dan Batubulan. Datang 30 menit lebih awal supaya mendapat tempat duduk yang baik." },
+  { id: 2, gambar: "img/saman.webp", nama: "Tari Saman", jenis: "Tarian", asal: "Aceh (Gayo)", warna: "#1b7f6b",
+    waktu: "Perayaan adat dan acara resmi",
+    ringkas: "Penari duduk berbaris rapat dan bergerak serempak dengan tepukan tangan dan dada.",
+    detail: "Tari Saman berasal dari masyarakat Gayo di Aceh. Tarian ini diakui UNESCO sebagai warisan budaya takbenda pada 2011. Kekuatannya ada pada kekompakan: satu gerakan yang meleset akan merusak seluruh barisan." },
+  { id: 3, gambar: "img/reog.jfif", nama: "Reog Ponorogo", jenis: "Tarian", asal: "Ponorogo, Jawa Timur", warna: "#8a2a6b",
+    waktu: "Festival Reog Nasional dan Grebeg Suro",
+    ringkas: "Penari mengangkat topeng singa dengan hiasan merak setinggi dua meter hanya dengan gigitan.",
+    detail: "Topeng Singa Barong bersama hiasan bulu merak disebut dadak merak dan bobotnya puluhan kilogram. Reog Ponorogo masuk daftar warisan budaya takbenda UNESCO pada 2024. Pertunjukan terbesar digelar setiap perayaan Grebeg Suro di Ponorogo." },
+  { id: 4, gambar: "img/rambu.jpg", nama: "Rambu Solo'", jenis: "Upacara", asal: "Tana Toraja, Sulawesi Selatan", warna: "#3b4a9c",
+    waktu: "Umumnya pada musim kemarau (Juli-September)",
+    ringkas: "Upacara pemakaman adat Toraja yang berlangsung berhari-hari dan melibatkan seluruh keluarga besar.",
+    detail: "Bagi masyarakat Toraja, pemakaman adalah peristiwa terpenting dalam hidup. Upacara disertai pemotongan kerbau, tarian, dan nyanyian. Wisatawan boleh menyaksikan dengan sopan: berpakaian gelap, meminta izin sebelum memotret, dan membawa buah tangan untuk keluarga tuan rumah." },
+  { id: 5, gambar: "img/pasalo.jpg", nama: "Pasola", jenis: "Upacara", asal: "Sumba, Nusa Tenggara Timur", warna: "#b8641b",
+    waktu: "Sekitar Februari-Maret, mengikuti penanggalan adat",
+    ringkas: "Dua kelompok penunggang kuda saling melempar lembing kayu sebagai bagian dari ritual panen.",
+    detail: "Pasola dilaksanakan di Sumba Barat dan Sumba Barat Daya sesudah ritual Nyale. Tanggal pastinya ditentukan oleh pemuka adat sehingga berubah setiap tahun. Cek jadwal sebelum memesan tiket pesawat." },
+  { id: 6, gambar: "img/lompat.jfif", nama: "Lompat Batu (Fahombo)", jenis: "Tradisi", asal: "Nias Selatan, Sumatera Utara", warna: "#1d6f8c",
+    waktu: "Pertunjukan untuk wisatawan tersedia sepanjang tahun",
+    ringkas: "Pemuda melompati susunan batu setinggi sekitar dua meter sebagai tanda kedewasaan.",
+    detail: "Tradisi ini berasal dari Desa Bawomataluo dan Hilisimaetano. Dahulu lompat batu menjadi latihan prajurit dan penanda seorang pemuda sudah dewasa. Desa adat Nias dengan rumah panggung kayu besar juga menarik dikunjungi." },
+  { id: 7, gambar: "img/jalur.jfif", nama: "Pacu Jalur", jenis: "Tradisi", asal: "Kuantan Singingi, Riau", warna: "#2c8a3e",
+    waktu: "Sekitar Agustus di Tepian Narosa, Teluk Kuantan",
+    ringkas: "Lomba perahu panjang berisi puluhan pendayung yang bergerak seirama di Sungai Kuantan.",
+    detail: "Satu perahu (jalur) diisi puluhan pendayung dan seorang anak coki yang menari di haluan untuk menjaga semangat. Perlombaan ini ramai ditonton warga dan menjadi agenda tahunan Riau." },
+  { id: 8, gambar: "img/wayang.jfif", nama: "Wayang Kulit", jenis: "Tradisi", asal: "Jawa dan Bali", warna: "#6b4a2b",
+    waktu: "Pementasan di keraton, museum, dan acara adat",
+    ringkas: "Dalang menggerakkan boneka kulit di balik kain putih diiringi gamelan semalam suntuk.",
+    detail: "Wayang diakui UNESCO sebagai Karya Agung Warisan Budaya Lisan dan Takbenda pada 2003. Cerita yang sering dipentaskan berasal dari Mahabharata dan Ramayana. Yogyakarta dan Surakarta memiliki pementasan untuk wisatawan." },
+  { id: 9, gambar: "img/ngaben.jfif", nama: "Ngaben", jenis: "Upacara", asal: "Bali", warna: "#a8332d",
+    waktu: "Mengikuti hari baik menurut kalender Bali",
+    ringkas: "Upacara kremasi umat Hindu Bali untuk mengantar roh ke alam berikutnya.",
+    detail: "Ngaben ditandai arak-arakan menara jenazah (bade) dan kremasi di setra. Wisatawan yang menyaksikan harus berpakaian sopan, tidak mengganggu prosesi, dan mengikuti arahan warga setempat." }
+];
+
+// ---------- Tempat wisata ----------
+var wisata = [
+  { id: 1, gambar: "img/borobudur.jpg", nama: "Candi Borobudur", provinsi: "Jawa Tengah", kategori: "Budaya", lat: -7.6079, lon: 110.2038, warna: "#6b4a2b",
+    waktu: "Musim kemarau (Mei-September); datang pagi hari",
+    ringkas: "Candi Buddha terbesar di dunia dari abad ke-9, termasuk Warisan Dunia UNESCO.",
+    tips: "Naik ke candi memakai aturan kuota dan sandal khusus. Cek jadwal dan tiket resmi sebelum berangkat." },
+  { id: 2, gambar: "img/bromo.jfif", nama: "Gunung Bromo", provinsi: "Jawa Timur", kategori: "Alam", lat: -7.9425, lon: 112.9530, warna: "#8a5a2b",
+    waktu: "Musim kemarau; berangkat dini hari untuk matahari terbit",
+    ringkas: "Kawah aktif di tengah lautan pasir Tengger yang terkenal dengan matahari terbit dari Penanjakan.",
+    tips: "Bawa jaket tebal karena suhu pagi bisa mendekati nol derajat. Pakai masker saat berada di lautan pasir." },
+  { id: 3, gambar: "img/ubud.jfif", nama: "Ubud", provinsi: "Bali", kategori: "Budaya", lat: -8.5069, lon: 115.2625, warna: "#2c8a3e",
+    waktu: "April-Oktober (musim kering)",
+    ringkas: "Pusat seni dan kerajinan Bali: sawah berundak, pasar seni, dan pertunjukan tari setiap malam.",
+    tips: "Sewa sepeda atau motor untuk ke Tegalalang. Hormati pura dengan memakai kain dan selendang." },
+  { id: 4, gambar: "img/bajo.webp", nama: "Labuan Bajo & Pulau Komodo", provinsi: "Nusa Tenggara Timur", kategori: "Bahari", lat: -8.4967, lon: 119.8877, warna: "#1d6f8c",
+    waktu: "April-Desember; hindari puncak hujan",
+    ringkas: "Gerbang menuju Taman Nasional Komodo, rumah komodo dan pantai pasir merah muda.",
+    tips: "Ikuti pemandu ranger saat bertemu komodo. Pesan kapal wisata jauh hari pada musim ramai." },
+  { id: 5, gambar: "img/empat.webp", nama: "Raja Ampat", provinsi: "Papua Barat Daya", kategori: "Bahari", lat: -0.2333, lon: 130.5167, warna: "#0b6a8c",
+    waktu: "Oktober-April (laut tenang)",
+    ringkas: "Ratusan pulau karang dengan keanekaragaman hayati laut yang termasuk tertinggi di dunia.",
+    tips: "Akses lewat Sorong lalu kapal. Siapkan anggaran lebih besar karena logistik terbatas." },
+  { id: 6, gambar: "img/toba.jfif", nama: "Danau Toba", provinsi: "Sumatera Utara", kategori: "Alam", lat: 2.6845, lon: 98.8756, warna: "#3b4a9c",
+    waktu: "Sepanjang tahun; Juni-Agustus lebih kering",
+    ringkas: "Danau vulkanik terbesar di Asia Tenggara dengan Pulau Samosir dan budaya Batak di tengahnya.",
+    tips: "Menginap di Tuktuk atau Parapat. Cicipi arsik dan mie gomak khas Batak." },
+  { id: 7, gambar: "img/bunaken.jfif", nama: "Taman Laut Bunaken", provinsi: "Sulawesi Utara", kategori: "Bahari", lat: 1.6167, lon: 124.7667, warna: "#0f7b8a",
+    waktu: "Sepanjang tahun; terbaik sekitar April-Oktober",
+    ringkas: "Dinding karang curam yang menjadi salah satu lokasi selam dan snorkeling terbaik.",
+    tips: "Berangkat dari Manado dengan kapal. Gunakan tabir surya yang ramah karang." },
+  { id: 8, gambar: "img/pram.jfif", nama: "Candi Prambanan", provinsi: "DI Yogyakarta", kategori: "Budaya", lat: -7.7520, lon: 110.4914, warna: "#8a2a6b",
+    waktu: "Mei-September; sore hari untuk suasana senja",
+    ringkas: "Kompleks candi Hindu abad ke-9 yang memiliki Candi Siwa setinggi sekitar 47 meter.",
+    tips: "Pertunjukan Sendratari Ramayana digelar di panggung terbuka dengan latar candi. Cek jadwal pementasan." }
+];
+
+// ---------- Hotel ----------
+var hotel = [
+  { id: 1, gambar: "img/kempinski.jfif", nama: "Hotel Indonesia Kempinski", kota: "Jakarta", bintang: 5, harga: 2500000,
+    alamat: "Jl. M.H. Thamrin No. 1, Jakarta Pusat",
+    fasilitas: ["Kolam renang", "Spa", "Sarapan", "Wi-Fi", "Pusat kebugaran"],
+    catatan: "Di pusat kota, dekat MRT dan Monas." },
+  { id: 2, gambar: "img/mulia.jpg", nama: "The Mulia", kota: "Bali", bintang: 5, harga: 6000000,
+    alamat: "Jl. Raya Nusa Dua Selatan, Nusa Dua, Bali",
+    fasilitas: ["Pantai pribadi", "Kolam renang", "Spa", "Sarapan", "Wi-Fi"],
+    catatan: "Resor tepi pantai untuk liburan keluarga." },
+  { id: 3, gambar: "img/tentram.jfif", nama: "Hotel Tentrem Yogyakarta", kota: "Yogyakarta", bintang: 5, harga: 1800000,
+    alamat: "Jl. P. Mangkubumi No. 72A, Yogyakarta",
+    fasilitas: ["Kolam renang", "Spa", "Sarapan", "Wi-Fi", "Restoran"],
+    catatan: "Dekat Tugu dan Malioboro." },
+  { id: 4, gambar: "img/phoenix.jpg", nama: "Phoenix Hotel Yogyakarta", kota: "Yogyakarta", bintang: 4, harga: 1200000,
+    alamat: "Jl. Jenderal Sudirman No. 9, Yogyakarta",
+    fasilitas: ["Kolam renang", "Sarapan", "Wi-Fi", "Restoran"],
+    catatan: "Bangunan bergaya kolonial di pusat kota." },
+  { id: 5, gambar: "img/plataran.jfif", nama: "Plataran Borobudur Resort & Spa", kota: "Magelang", bintang: 5, harga: 2500000,
+    alamat: "Kawasan Borobudur, Magelang, Jawa Tengah",
+    fasilitas: ["Kolam renang", "Spa", "Sarapan", "Wi-Fi", "Pemandangan candi"],
+    catatan: "Dekat Candi Borobudur." },
+  { id: 6, gambar: "img/komodo.jfif", nama: "Plataran Komodo Beach Resort", kota: "Labuan Bajo", bintang: 5, harga: 3500000,
+    alamat: "Labuan Bajo, Manggarai Barat, NTT",
+    fasilitas: ["Pantai", "Kolam renang", "Sarapan", "Wi-Fi", "Tur kapal"],
+    catatan: "Titik awal pelayaran ke Pulau Komodo." },
+  { id: 7, gambar: "img/niagara.jfif", nama: "Hotel Niagara Parapat", kota: "Parapat", bintang: 3, harga: 700000,
+    alamat: "Parapat, Simalungun, Sumatera Utara",
+    fasilitas: ["Pemandangan danau", "Sarapan", "Wi-Fi", "Restoran"],
+    catatan: "Menghadap Danau Toba, dekat pelabuhan penyeberangan ke Samosir." }
+];
+
+// ---------- Paket perjalanan ----------
+var paket = [
+  { id: 1, nama: "Warisan Jawa Tengah & DIY (3 hari)", kotaHotel: ["Yogyakarta", "Magelang"], harga: 1850000,
+    termasuk: "Borobudur, Prambanan, pementasan wayang, pemandu lokal" },
+  { id: 2, nama: "Bali Budaya & Alam (4 hari)", kotaHotel: ["Bali"], harga: 2400000,
+    termasuk: "Ubud, Tari Kecak, sawah berundak, pemandu lokal" },
+  { id: 3, nama: "Komodo & Labuan Bajo (3 hari)", kotaHotel: ["Labuan Bajo"], harga: 3200000,
+    termasuk: "Kapal wisata, Pulau Komodo, snorkeling, ranger" },
+  { id: 4, nama: "Danau Toba & Tanah Batak (3 hari)", kotaHotel: ["Parapat"], harga: 1750000,
+    termasuk: "Penyeberangan ke Samosir, desa adat, pemandu lokal" },
+  { id: 5, nama: "Jakarta Kota Tua & Museum (2 hari)", kotaHotel: ["Jakarta"], harga: 950000,
+    termasuk: "Kota Tua, Monas, museum, pemandu lokal" }
+];
+
+// ---------- Layanan tambahan ----------
+var layanan = {
+  antarJemput: { nama: "Antar-jemput bandara", harga: 450000, satuan: "sekali pesan" },
+  pemandu:     { nama: "Pemandu pribadi",       harga: 600000, satuan: "per hari" },
+  asuransi:    { nama: "Asuransi perjalanan",   harga: 75000,  satuan: "per orang" }
+};
+
+// ---------- Kode promo & kurs (contoh) ----------
+var promo = { "INDO10": 10, "BUDAYA5": 5, "MERDEKA17": 17 };
+var kurs  = { IDR: 1, USD: 16500, EUR: 18000, SGD: 12300, AUD: 10800 };
+
+var daftarNegara = ["Indonesia", "Malaysia", "Singapura", "Australia", "Jepang", "Korea Selatan", "India",
+                    "Belanda", "Jerman", "Inggris", "Amerika Serikat", "Negara lainnya"];
+
+</script>
+<script>
+/* ===================== PROGRAM (function) ===================== */
+/* =========================================================
+   INDONESIAN TOURISM - script.js
+   Materi modul: Pertemuan XIV-XIX
+   (JavaScript dalam HTML, dialog box, tipe data & operator,
+    if/switch, looping, function, array, object)
+   ========================================================= */
+
+// ---------- Fungsi bantu ----------
+function $(id) { return document.getElementById(id); }
+
+function rupiah(angka) {
+  return "Rp " + Math.round(angka).toLocaleString("id-ID");
+}
+
+function dua(n) { return n < 10 ? "0" + n : "" + n; }
+
+function toggleMenu() { $("menu").classList.toggle("buka"); }
+
+// ---------- Foto kartu & hotel ----------
+function atasKartu(item, teks) {
+  if (item.gambar) {
+    return '<div class="kartu-atas foto" style="background-image:url(\'' + item.gambar + '\')">' + teks + '</div>';
+  }
+  return '<div class="kartu-atas" style="background-color:' + item.warna + '">' + teks + '</div>';
+}
+function fotoHotel(h) {
+  return h.gambar ? '<img class="foto-hotel" src="' + h.gambar + '" alt="' + h.nama + '">' : "";
+}
+
+// ---------- Pindah halaman (satu file) ----------
+function tampilHalaman() {
+  var nama = window.location.hash.replace("#", "");
+  var daftar = ["beranda", "budaya", "wisata", "hotel", "transaksi", "tentang"];
+  if (daftar.indexOf(nama) === -1) { nama = "beranda"; }
+  for (var i = 0; i < daftar.length; i++) {
+    $("halaman-" + daftar[i]).classList.toggle("aktif", daftar[i] === nama);
+    $("nav-" + daftar[i]).classList.toggle("aktif", daftar[i] === nama);
+  }
+  $("menu").classList.remove("buka");
+  window.scrollTo(0, 0);
+}
+
+// =========================================================
+// BERANDA
+// =========================================================
+function sapaan() {
+  var jam = new Date().getHours();
+  var s;
+  if (jam < 11)      { s = "Selamat pagi"; }
+  else if (jam < 15) { s = "Selamat siang"; }
+  else if (jam < 18) { s = "Selamat sore"; }
+  else               { s = "Selamat malam"; }
+  return s;
+}
+
+function jamZona(offset) {
+  var d = new Date();
+  var utc = d.getTime() + d.getTimezoneOffset() * 60000;
+  var t = new Date(utc + offset * 3600000);
+  return dua(t.getHours()) + ":" + dua(t.getMinutes()) + ":" + dua(t.getSeconds());
+}
+
+function tampilStatistik() {
+  var html = "";
+  for (var i = 0; i < statistik.length; i++) {
+    html += "<div><strong>" + statistik[i].angka + "</strong>" + statistik[i].label + "</div>";
+  }
+  $("statistik").innerHTML = html;
+}
+
+function tampilJam() {
+  var html = "";
+  for (var i = 0; i < zonaWaktu.length; i++) {
+    var z = zonaWaktu[i];
+    html += "<tr><td><strong>" + z.nama + "</strong></td><td>" + jamZona(z.offset) +
+            "</td><td>" + z.wilayah + "</td></tr>";
+  }
+  $("isiJam").innerHTML = html;
+}
+
+function mulaiBeranda() {
+  $("sapaan").innerHTML = sapaan() + ", selamat datang di Indonesia";
+  tampilStatistik();
+  tampilJam();
+  setInterval(tampilJam, 1000);
+}
+
+// =========================================================
+// KEBUDAYAAN
+// =========================================================
+function renderBudaya() {
+  var jenis = $("filterJenis").value;
+  var kata = $("cariBudaya").value.toLowerCase();
+  var html = "";
+  var tabel = "";
+  var jumlah = 0;
+
+  for (var i = 0; i < budaya.length; i++) {
+    var b = budaya[i];
+    var cocokJenis = (jenis === "Semua" || b.jenis === jenis);
+    var cocokKata = (b.nama + " " + b.asal).toLowerCase().indexOf(kata) !== -1;
+    if (!(cocokJenis && cocokKata)) { continue; }
+    jumlah++;
+
+    html += '<div class="kartu">' +
+      atasKartu(b, b.asal) +
+      '<div class="kartu-isi">' +
+        '<span class="label label-' + b.jenis.toLowerCase() + '">' + b.jenis + '</span>' +
+        '<h3>' + b.nama + '</h3>' +
+        '<p>' + b.ringkas + '</p>' +
+        '<div class="detail" id="detail-' + b.id + '"><p>' + b.detail + '</p>' +
+        '<p class="meta"><strong>Waktu terbaik:</strong> ' + b.waktu + '</p></div>' +
+        '<button class="tombol tombol-kecil" id="tombol-' + b.id + '" onclick="bukaDetail(' + b.id + ')">Selengkapnya</button>' +
+      '</div></div>';
+
+    tabel += "<tr><td>" + b.nama + "</td><td>" + b.asal + "</td><td>" + b.jenis + "</td><td>" + b.waktu + "</td></tr>";
+  }
+
+  if (jumlah === 0) {
+    html = '<p>Tidak ada hasil. Ubah kata kunci atau pilih jenis "Semua".</p>';
+    tabel = '<tr><td colspan="4">Tidak ada data.</td></tr>';
+  }
+  $("daftarBudaya").innerHTML = html;
+  $("isiTabelBudaya").innerHTML = tabel;
+  $("jumlahBudaya").innerHTML = jumlah + " dari " + budaya.length + " budaya ditampilkan";
+}
+
+function bukaDetail(id) {
+  var kotak = $("detail-" + id);
+  var tombol = $("tombol-" + id);
+  kotak.classList.toggle("terbuka");
+  tombol.innerHTML = kotak.classList.contains("terbuka") ? "Tutup" : "Selengkapnya";
+}
+
+// =========================================================
+// WISATA
+// =========================================================
+function renderWisata() {
+  var kategori = $("filterKategori").value;
+  var html = "";
+  for (var i = 0; i < wisata.length; i++) {
+    var w = wisata[i];
+    if (kategori !== "Semua" && w.kategori !== kategori) { continue; }
+    html += '<div class="kartu">' +
+      atasKartu(w, w.nama) +
+      '<div class="kartu-isi">' +
+        '<span class="label label-' + w.kategori.toLowerCase() + '">' + w.kategori + '</span>' +
+        '<p class="meta">' + w.provinsi + '</p>' +
+        '<p>' + w.ringkas + '</p>' +
+        '<button class="tombol tombol-kecil" onclick="tampilPeta(' + w.id + ')">Lihat di peta</button>' +
+      '</div></div>';
+  }
+  $("daftarWisata").innerHTML = html;
+}
+
+function cariWisata(id) {
+  for (var i = 0; i < wisata.length; i++) {
+    if (wisata[i].id === id) { return wisata[i]; }
+  }
+  return null;
+}
+
+function tampilPeta(id) {
+  var w = cariWisata(id);
+  if (w === null) { alert("Data wisata tidak ditemukan."); return; }
+  var d = 0.06; // selisih koordinat untuk kotak peta
+  var url = "https://www.openstreetmap.org/export/embed.html?bbox=" +
+            (w.lon - d) + "%2C" + (w.lat - d) + "%2C" + (w.lon + d) + "%2C" + (w.lat + d) +
+            "&layer=mapnik&marker=" + w.lat + "%2C" + w.lon;
+  $("petaWisata").src = url;
+  $("infoWisata").innerHTML =
+    '<h3>' + w.nama + '</h3>' +
+    '<p class="meta">' + w.provinsi + ' &bull; ' + w.kategori + '</p>' +
+    '<p>' + w.ringkas + '</p>' +
+    '<p><strong>Waktu terbaik:</strong> ' + w.waktu + '</p>' +
+    '<p><strong>Tips:</strong> ' + w.tips + '</p>' +
+    '<a class="tombol tombol-kecil" href="#hotel">Cari hotel</a>';
+  $("petaWisata").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// =========================================================
+// HOTEL
+// =========================================================
+function isiFilterKota() {
+  var kota = [];
+  for (var i = 0; i < hotel.length; i++) {
+    if (kota.indexOf(hotel[i].kota) === -1) { kota.push(hotel[i].kota); }
+  }
+  var html = '<option value="Semua">Semua kota</option>';
+  for (var j = 0; j < kota.length; j++) {
+    html += '<option value="' + kota[j] + '">' + kota[j] + "</option>";
+  }
+  $("filterKota").innerHTML = html;
+}
+
+function bintangTeks(n) {
+  var s = "";
+  for (var i = 0; i < n; i++) { s += "&#9733;"; }
+  return s;
+}
+
+function renderHotel() {
+  var kota = $("filterKota").value;
+  var maks = Number($("hargaMaks").value);
+  var urut = $("urutHarga").value;
+  var hasil = [];
+
+  for (var i = 0; i < hotel.length; i++) {
+    var h = hotel[i];
+    if (kota !== "Semua" && h.kota !== kota) { continue; }
+    if (maks > 0 && h.harga > maks) { continue; }
+    hasil.push(h);
+  }
+
+  hasil.sort(function (a, b) {
+    return urut === "naik" ? a.harga - b.harga : b.harga - a.harga;
+  });
+
+  var html = "";
+  for (var j = 0; j < hasil.length; j++) {
+    var x = hasil[j];
+    var fas = "";
+    for (var k = 0; k < x.fasilitas.length; k++) { fas += "<li>" + x.fasilitas[k] + "</li>"; }
+    html += "<tr>" +
+      "<td>" + fotoHotel(x) + "<strong>" + x.nama + '</strong><br><span class="bintang">' + bintangTeks(x.bintang) + "</span>" +
+        '<br><span class="catatan">' + x.catatan + "</span></td>" +
+      "<td>" + x.alamat + "</td>" +
+      '<td><ul class="fasilitas">' + fas + "</ul></td>" +
+      '<td class="angka">' + rupiah(x.harga) + "</td>" +
+      '<td><a class="tombol tombol-kecil" href="#transaksi" onclick="pesanHotel(' + x.id + ')">Pesan</a></td>' +
+      "</tr>";
+  }
+  if (hasil.length === 0) {
+    html = '<tr><td colspan="5">Tidak ada hotel yang cocok. Naikkan batas harga atau pilih "Semua kota".</td></tr>';
+  }
+  $("isiTabelHotel").innerHTML = html;
+  $("jumlahHotel").innerHTML = hasil.length + " hotel ditemukan";
+}
+
+// =========================================================
+// TRANSAKSI
+// =========================================================
+var riwayat = []; // array of object: semua pesanan pada sesi ini
+
+function cariHotel(id) {
+  for (var i = 0; i < hotel.length; i++) {
+    if (hotel[i].id === id) { return hotel[i]; }
+  }
+  return null;
+}
+
+function cariPaket(id) {
+  for (var i = 0; i < paket.length; i++) {
+    if (paket[i].id === id) { return paket[i]; }
+  }
+  return null;
+}
+
+function isiPilihanAwal() {
+  var p = '<option value="0">- Pilih paket -</option>';
+  for (var i = 0; i < paket.length; i++) {
+    p += '<option value="' + paket[i].id + '">' + paket[i].nama + " - " + rupiah(paket[i].harga) + "/orang</option>";
+  }
+  $("paket").innerHTML = p;
+
+  var n = "";
+  for (var j = 0; j < daftarNegara.length; j++) {
+    n += "<option>" + daftarNegara[j] + "</option>";
+  }
+  $("negara").innerHTML = n;
+
+  var m = "";
+  for (var kode in kurs) { m += '<option value="' + kode + '">' + kode + "</option>"; }
+  $("mataUang").innerHTML = m;
+
+  // tanggal paling awal = hari ini
+  var t = new Date();
+  var hariIni = t.getFullYear() + "-" + dua(t.getMonth() + 1) + "-" + dua(t.getDate());
+  $("checkin").min = hariIni;
+  $("checkout").min = hariIni;
+}
+
+// Isi pilihan hotel sesuai kota paket yang dipilih
+function updateHotel(pilihId) {
+  var pk = cariPaket(Number($("paket").value));
+  var html = '<option value="0">Tanpa hotel</option>';
+  if (pk !== null) {
+    for (var i = 0; i < hotel.length; i++) {
+      if (pk.kotaHotel.indexOf(hotel[i].kota) !== -1) {
+        html += '<option value="' + hotel[i].id + '">' + hotel[i].nama + " - " + rupiah(hotel[i].harga) + "/malam</option>";
+      }
+    }
+  }
+  $("hotel").innerHTML = html;
+  if (pilihId) { $("hotel").value = String(pilihId); }
+  hitungEstimasi();
+}
+
+// Dipanggil dari tombol "Pesan" di halaman hotel
+function pesanHotel(id) {
+  var h = cariHotel(id);
+  if (h === null) { return; }
+  for (var i = 0; i < paket.length; i++) {
+    if (paket[i].kotaHotel.indexOf(h.kota) !== -1) {
+      $("paket").value = String(paket[i].id);
+      updateHotel(h.id);
+      return;
+    }
+  }
+}
+
+function jumlahMalam() {
+  var a = $("checkin").value;
+  var b = $("checkout").value;
+  if (a === "" || b === "") { return 0; }
+  var selisih = new Date(b) - new Date(a);
+  return Math.round(selisih / 86400000);
+}
+
+function persenPromo(kode) {
+  kode = kode.trim().toUpperCase();
+  switch (kode) {
+    case "INDO10":    return promo.INDO10;
+    case "BUDAYA5":   return promo.BUDAYA5;
+    case "MERDEKA17": return promo.MERDEKA17;
+    default:          return 0;
+  }
+}
+
+// Mengembalikan object: rincian (array), subtotal, diskon, pajak, total
+function hitungTotal() {
+  var pk = cariPaket(Number($("paket").value));
+  var h = cariHotel(Number($("hotel").value));
+  var orang = Number($("orang").value);
+  var kamar = Number($("kamar").value);
+  var malam = jumlahMalam();
+  var rincian = [];
+  var subtotal = 0;
+
+  if (pk !== null && orang > 0) {
+    var biayaPaket = pk.harga * orang;
+    rincian.push({ label: "Paket (" + orang + " orang)", nilai: biayaPaket });
+    subtotal += biayaPaket;
+  }
+  if (h !== null && malam > 0 && kamar > 0) {
+    var biayaHotel = h.harga * malam * kamar;
+    rincian.push({ label: "Hotel (" + kamar + " kamar x " + malam + " malam)", nilai: biayaHotel });
+    subtotal += biayaHotel;
+  }
+
+  var hari = malam + 1;
+  var cek = document.getElementsByName("tambahan");
+  for (var i = 0; i < cek.length; i++) {
+    if (!cek[i].checked) { continue; }
+    var l = layanan[cek[i].value];
+    var biaya = l.harga;
+    if (cek[i].value === "pemandu")   { biaya = l.harga * (malam > 0 ? hari : 1); }
+    if (cek[i].value === "asuransi")  { biaya = l.harga * orang; }
+    rincian.push({ label: l.nama, nilai: biaya });
+    subtotal += biaya;
+  }
+
+  var persen = persenPromo($("promo").value);
+  var diskon = subtotal * persen / 100;
+  var pajak = (subtotal - diskon) * 0.11;
+  var total = subtotal - diskon + pajak;
+
+  return { rincian: rincian, subtotal: subtotal, persen: persen, diskon: diskon, pajak: pajak, total: total, malam: malam };
+}
+
+function konversi(nilaiRupiah, mu) {
+  var hasil = nilaiRupiah / kurs[mu];
+  if (mu === "IDR") { return rupiah(hasil); }
+  return mu + " " + hasil.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function hitungEstimasi() {
+  var r = hitungTotal();
+  var mu = $("mataUang").value;
+  var html = "";
+  for (var i = 0; i < r.rincian.length; i++) {
+    html += "<tr><td>" + r.rincian[i].label + '</td><td class="angka">' + rupiah(r.rincian[i].nilai) + "</td></tr>";
+  }
+  if (r.rincian.length === 0) {
+    html = '<tr><td colspan="2">Pilih paket dan tanggal untuk melihat estimasi biaya.</td></tr>';
+  } else {
+    if (r.persen > 0) {
+      html += "<tr><td>Diskon promo (" + r.persen + '%)</td><td class="angka">- ' + rupiah(r.diskon) + "</td></tr>";
+    }
+    html += "<tr><td>Pajak &amp; layanan (11%)</td><td class=\"angka\">" + rupiah(r.pajak) + "</td></tr>";
+    html += '<tr class="total"><td>Total</td><td class="angka">' + rupiah(r.total) + "</td></tr>";
+    if (mu !== "IDR") {
+      html += '<tr><td>Setara</td><td class="angka">' + konversi(r.total, mu) + "</td></tr>";
+    }
+  }
+  $("isiRingkasan").innerHTML = html;
+}
+
+function tampilPesan(teks, jenis) {
+  var kotak = $("pesan");
+  kotak.className = "pesan tampil " + (jenis === "benar" ? "pesan-benar" : "pesan-salah");
+  kotak.innerHTML = teks;
+  kotak.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// Mengembalikan teks error, atau "" jika valid
+function validasi() {
+  var nama = $("nama").value.trim();
+  var email = $("email").value.trim();
+  var telp = $("telepon").value.trim();
+
+  if (nama.length < 3)                       { return "Nama lengkap minimal 3 huruf."; }
+  if (email.indexOf("@") < 1 || email.indexOf(".") < 0) { return "Format email belum benar. Contoh: nama@email.com"; }
+  if (telp.length < 8 || isNaN(Number(telp.replace("+", "")))) { return "Nomor telepon hanya berisi angka (boleh diawali +) dan minimal 8 digit."; }
+  if (Number($("paket").value) === 0)        { return "Pilih paket perjalanan terlebih dahulu."; }
+  if ($("checkin").value === "" || $("checkout").value === "") { return "Isi tanggal check-in dan check-out."; }
+  if (jumlahMalam() < 1)                     { return "Tanggal check-out harus setelah tanggal check-in."; }
+  if (Number($("orang").value) < 1)          { return "Jumlah wisatawan minimal 1 orang."; }
+  if (Number($("hotel").value) !== 0 && Number($("kamar").value) < 1) { return "Jumlah kamar minimal 1."; }
+  return "";
+}
+
+function instruksiBayar(metode) {
+  switch (metode) {
+    case "Transfer Bank": return "Transfer ke rekening yang dikirim lewat email dalam 24 jam.";
+    case "Kartu Kredit":  return "Tautan pembayaran kartu akan dikirim ke email Anda.";
+    case "E-Wallet":      return "Kode QR pembayaran akan dikirim ke email Anda.";
+    default:              return "Metode pembayaran belum dipilih.";
+  }
+}
+
+function metodeBayar() {
+  var r = document.getElementsByName("metode");
+  for (var i = 0; i < r.length; i++) { if (r[i].checked) { return r[i].value; } }
+  return "";
+}
+
+function kirimPesanan() {
+  var error = validasi();
+  if (error !== "") { tampilPesan(error, "salah"); return false; }
+
+  var r = hitungTotal();
+  var mu = $("mataUang").value;
+  var pk = cariPaket(Number($("paket").value));
+
+  var setuju = confirm("Konfirmasi pesanan\n\nPaket: " + pk.nama + "\nTotal: " + konversi(r.total, mu) + "\n\nLanjutkan?");
+  if (!setuju) { tampilPesan("Pesanan dibatalkan. Anda dapat mengubah data lalu mengirim lagi.", "salah"); return false; }
+
+  var kode = "IDN-" + Math.floor(100000 + Math.random() * 900000);
+  var h = cariHotel(Number($("hotel").value));
+  var pesanan = {
+    kode: kode,
+    nama: $("nama").value.trim(),
+    negara: $("negara").value,
+    paket: pk.nama,
+    hotel: h === null ? "Tanpa hotel" : h.nama,
+    checkin: $("checkin").value,
+    checkout: $("checkout").value,
+    orang: Number($("orang").value),
+    metode: metodeBayar(),
+    total: r.total,
+    totalTampil: konversi(r.total, mu)
+  };
+  riwayat.push(pesanan);
+
+  tampilPesan("Pesanan berhasil. Kode booking Anda: <strong>" + kode + "</strong>. " + instruksiBayar(pesanan.metode), "benar");
+  alert("Terima kasih, " + pesanan.nama + "!\nKode booking: " + kode);
+  renderRiwayat();
+  $("formPesan").reset();
+  hitungEstimasi();
+  return false; // jangan muat ulang halaman
+}
+
+function renderRiwayat() {
+  var html = "";
+  for (var i = 0; i < riwayat.length; i++) {
+    var p = riwayat[i];
+    html += "<tr><td><strong>" + p.kode + "</strong></td><td>" + p.nama + "<br><span class=\"catatan\">" + p.negara + "</span></td>" +
+      "<td>" + p.paket + "<br><span class=\"catatan\">" + p.hotel + "</span></td>" +
+      "<td>" + p.checkin + " s/d " + p.checkout + "<br><span class=\"catatan\">" + p.orang + " orang</span></td>" +
+      '<td class="angka">' + p.totalTampil + "</td>" +
+      '<td><button class="tombol tombol-kecil tombol-merah" onclick="batalkan(' + i + ')">Batalkan</button></td></tr>';
+  }
+  if (riwayat.length === 0) {
+    html = '<tr><td colspan="6">Belum ada pesanan pada sesi ini.</td></tr>';
+  }
+  $("isiRiwayat").innerHTML = html;
+}
+
+function batalkan(indeks) {
+  if (confirm("Batalkan pesanan " + riwayat[indeks].kode + "?")) {
+    riwayat.splice(indeks, 1);
+    renderRiwayat();
+  }
+}
+
+function mulaiTransaksi() {
+  isiPilihanAwal();
+  updateHotel();
+  renderRiwayat();
+  hitungEstimasi();
+}
+
+// =========================================================
+// JALANKAN SEMUA SAAT HALAMAN DIMUAT
+// =========================================================
+window.addEventListener("hashchange", tampilHalaman);
+mulaiBeranda();
+renderBudaya();
+renderWisata();
+isiFilterKota();
+renderHotel();
+mulaiTransaksi();
+tampilHalaman();
+
+</script>
+</body>
+</html>
